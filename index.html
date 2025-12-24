@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>生日快乐 · 安里</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+/* 背景渐变护眼 */
+body {
+  background: linear-gradient(135deg, #2c3e50, #6a5acd, #2c3e50);
+  background-size: 400% 400%;
+  animation: gradientMove 25s ease infinite;
+  color: #f0f0f0;
+  position: relative;
+}
+
+@keyframes gradientMove {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* 开始按钮 */
+#startScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#startScreen button {
+  font-size: 22px;
+  padding: 18px 36px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255,255,255,0.85);
+  color: #333;
+  cursor: pointer;
+}
+
+/* 主体内容 */
+#content {
+  display: none;
+  padding: 28px 22px 120px;
+  line-height: 1.9;
+  font-size: 16px;
+}
+
+/* 段落间距 */
+p {
+  margin: 20px 0;
+}
+
+/* 第一行标题大 */
+p:first-of-type {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+/* 飘动 emoji */
+.emoji {
+  position: fixed;
+  font-size: 18px;
+  opacity: 0.25;
+  pointer-events: none;
+  transition: transform 0.02s linear;
+}
+
+/* 蛋糕 */
+.cake {
+  position: fixed;
+  top: -40px;
+  font-size: 24px;
+  z-index: 50;
+}
+</style>
+</head>
+<body>
+
+<!-- 开始按钮 -->
+<div id="startScreen">
+  <button onclick="start()">来自jetti😽</button>
+</div>
+
+<!-- 正文 -->
+<div id="content">
+
+<p>Hi、安里</p>
+
+<p>今天是一个非常非常重要的日子哦，在我这里圣诞节可一点都不重要，我可不过圣诞节哦，所以圣诞节对我来说一点都不重要，但你这小家伙，小寿星的生日很重要，在我心里远远大于圣诞节！我会为你献上我的小祝福💐</p>
+
+<p>Jetti先祝你生日快乐！<br>Happy birthday to you！</p>
+
+<p>距离我们正式认识、到交谈加起来已经超过一年啦，jett很高兴能认识你，你是一个冰雪聪明，活泼可爱，身心健康的小家伙，我误打误撞，因为想和你打游戏而认识了你，虽然我们一把游戏都没打过，但是我们曾彻夜长谈，成为了彼此的网络知己，我们有过很多话题，一起辩论过某些国家的政治，一起骂过维尼，我们从过去聊到了未来，从政治聊到理性，这些都是我们美好的回忆。</p>
+
+<p>我经常否定把你放到“朋友”这个类别中，我觉得我们还不算朋友，但又胜过朋友的关系，正是因为有这样遥远的距离，才能让我们理解到别样的与交流，常言道：“距离产生美”嘛，无论怎么讲，你对我来说，都是一个很特殊的人。</p>
+
+<p>我们的故事还没有正式开始，这一年只是序言，在未来的一天，我们一定会相见，并且努力成为理解对方，帮助彼此的、真正的好朋友，那时我们便正式的开始书写属于我们的故事。</p>
+
+<p>废话也说的差不多啦，下面是jett对你想说的话</p>
+
+<p>希望这一岁对你来说，<br>
+能比上一岁更轻松，也更温柔。</p>
+
+<p>希望你能走在自己的节奏里，<br>
+被喜欢的事情围绕，<br>
+也被世界善意地对待。</p>
+
+<p>如果哪天觉得累了，<br>
+也希望你能记得，<br>
+总有人在远远的新疆，<br>
+默默祝你一切都好。</p>
+
+<p>生日快乐，安里。<br>
+愿这一年，你能多一些安心，<br>
+也多一些被珍惜的时刻。<br>
+大胆的尝试，祝你可以提前修完大学，考过日语考试！</p>
+
+<p>不管怎么样、I'm here<br>
+别忘了照顾好我的财财，还有你哦</p>
+
+<p style="margin-top:40px;">——Hajett·Hairat</p>
+
+</div>
+
+<script>
+function start() {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("content").style.display = "block";
+  createEmojis();
+  startDroppingCakes();
+}
+
+/* 飘动 emoji（减少数量，平滑移动） */
+function createEmojis() {
+  const emojis = ["💐","✨","💖","🌸","🐝","😸"];
+  const emojiObjs = [];
+  emojis.forEach(e => {
+    for (let i = 0; i < 2; i++) {
+      const span = document.createElement("div");
+      span.className = "emoji";
+      span.textContent = e;
+      span.style.left = Math.random() * (window.innerWidth - 20) + "px";
+      span.style.top = Math.random() * (window.innerHeight - 20) + "px";
+      span.style.opacity = 0.2 + Math.random()*0.3;
+      document.body.appendChild(span);
+
+      emojiObjs.push({
+        el: span,
+        x: parseFloat(span.style.left),
+        y: parseFloat(span.style.top),
+        vx: (Math.random()*0.3 + 0.1) * (Math.random()<0.5?-1:1),
+        vy: (Math.random()*0.3 + 0.1) * (Math.random()<0.5?-1:1)
+      });
+    }
+  });
+
+  function animate() {
+    emojiObjs.forEach(obj => {
+      obj.x += obj.vx;
+      obj.y += obj.vy;
+
+      // 碰到边界反弹
+      if(obj.x < 0 || obj.x > window.innerWidth - 20) obj.vx *= -1;
+      if(obj.y < 0 || obj.y > window.innerHeight - 20) obj.vy *= -1;
+
+      obj.el.style.left = obj.x + "px";
+      obj.el.style.top = obj.y + "px";
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+/* 蛋糕无限下落，点击消失 */
+function startDroppingCakes() {
+  const totalCakes = 9;
+  for (let i = 0; i < totalCakes; i++) {
+    createCake(i * 1200);
+  }
+}
+
+function createCake(delay) {
+  setTimeout(() => {
+    const cake = document.createElement("div");
+    cake.className = "cake";
+    cake.textContent = "🎂";
+    cake.style.left = Math.random() * (window.innerWidth - 30) + "px";
+    cake.style.top = "-40px";
+    document.body.appendChild(cake);
+
+    cake.onclick = () => {
+      cake.remove();
+    };
+
+    let topPos = -40;
+    const speed = 0.2 + Math.random()*0.2; // 慢速下落
+    function fall() {
+      topPos += speed;
+      if (topPos < window.innerHeight) {
+        cake.style.top = topPos + "px";
+        requestAnimationFrame(fall);
+      } else {
+        cake.remove();
+        createCake(0);
+      }
+    }
+    requestAnimationFrame(fall);
+  }, delay);
+}
+</script>
+</body>
+</html>
